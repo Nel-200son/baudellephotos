@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr" data-wall="violet">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baudelle Photos | Studio 3D &amp; Galerie Immersive, Cotonou &amp; Bohicon</title>
+  <meta name="description" content="Baudelle GBOGBLENOU, photographe professionnel depuis plus de 6 ans à Cotonou et Bohicon. Studio 3D interactif, portraits, galas, défilés, soutenances, sport et reportages authentiques." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Imperial Violet Studio Cyclorama & Fixed WebGL 3D Hero Stage -->
+  <div class="studio-backdrop" aria-hidden="true"></div>
+  <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating 3-Zone Liquid Glass Header -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark" aria-label="Baudelle Photos Accueil">
+        <span class="brand-name">BAUDELLE</span>
+        <span class="brand-sub">PHOTOGRAPHIE · BÉNIN</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navigation de la galerie">
+        <a href="#hero" data-section="hero" class="is-active">Le Studio</a>
+        <a href="#manifeste" data-section="manifeste">Manifeste</a>
+        <a href="#exposition" data-section="exposition">Vol 3D</a>
+        <a href="#photographe" data-section="photographe">Le photographe</a>
+        <a href="#reserver" data-section="reserver">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="sound-toggle" class="icon-pill-btn is-sound-on" title="Activer ou couper le son du flash studio" aria-label="Son du studio" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z" />
+            <path class="wave-inner" d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path class="wave-outer" d="M18.8 5.8a9 9 0 0 1 0 12.4" />
+          </svg>
+          <span class="pill-btn-label">Audio</span>
+        </button>
+
+        <button type="button" id="wall-toggle" class="icon-pill-btn" title="Basculer entre Studio Violet et Galerie Claire" aria-label="Changer l'ambiance">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
+          </svg>
+          <span class="pill-btn-label" id="wall-toggle-label">Galerie Claire</span>
+        </button>
+
+        <a href="#reserver" class="header-cta">
+          <span class="cta-full">Réserver une séance</span>
+          <span class="cta-short">Réserver</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACTE 1 : HERO STUDIO VIOLET ÉPURÉ (#430066) -->
+    <section id="hero" class="hero-stage" aria-label="Ouverture du Studio 3D">
+      <div class="shutter-flash" id="shutter-flash" aria-hidden="true"></div>
+
+      <!-- Discreet Studio Framing Marks -->
+      <div class="vf-corners" aria-hidden="true">
+        <div class="vf-corner vf-tl">
+          <span class="vf-bracket"></span>
+          <span class="vf-hud-text">STUDIO VIOLET · GALERIE 3D</span>
+        </div>
+        <div class="vf-corner vf-tr">
+          <span class="vf-bracket"></span>
+          <span class="vf-hud-text">85mm · f/1.4 · ISO 100</span>
+        </div>
+        <div class="vf-corner vf-bl">
+          <span class="vf-bracket"></span>
+          <span class="vf-hud-text">COTONOU &amp; BOHICON · +06 ANS</span>
+        </div>
+        <div class="vf-corner vf-br">
+          <span class="vf-bracket"></span>
+          <span class="vf-hud-text" id="hero-shot-counter">PRISE_001.RAW</span>
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-3d-mobile-window" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow">Baudelle GBOGBLENOU · Photographie d'Art</p>
+          <h1 class="hero-title">
+            Révéler la meilleure<br />
+            <em>version de vous.</em>
+          </h1>
+          <p class="hero-lead">
+            Faites tourner les tirages en 3D, déclenchez le flash studio et entrez dans un regard sculpté par plus de six ans de lumière au Bénin.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" id="shutter-trigger-btn" class="btn-flash-gold">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z" />
+              </svg>
+              <span>Déclencher le Flash Studio</span>
+            </button>
+            <a href="#exposition" class="btn-ghost-violet">
+              <span>Entrer dans le Tunnel 3D</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 2 : LE MANIFESTE + PORTRAIT DE BAUDELLE AU CANON JAUNE -->
+    <section id="manifeste" class="manifeste-sec">
+      <div class="container">
+        <div class="manifeste-split reveal-el">
+          <div class="manifeste-card glass-panel">
+            <span class="sec-kicker">01 · Philosophie du Regard</span>
+            <blockquote class="manifeste-quote">
+              « Je ne cherche pas la photo parfaite.<br />
+              Je cherche <em>la photo vraie</em>.<br />
+              Celle où l'émotion est là, sans qu'on ait eu besoin de la forcer. »
+            </blockquote>
+            <p class="manifeste-sig">Baudelle GBOGBLENOU</p>
+          </div>
+
+          <figure class="manifeste-photo-frame">
+            <img
+              src="./assets/hero_canon_jaune.webp"
+              alt="Baudelle Gbogblenou en action avec son boîtier Canon jaune"
+              width="1620"
+              height="1080"
+              loading="lazy"
+            />
+            <figcaption class="plate-caption">
+              <span>BAUDELLE · BOÎTIER CANON JAUNE</span>
+              <span>SUR LE TERRAIN</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="metrics-strip reveal-el">
+          <div class="metric-cell glass-panel">
+            <span class="metric-num">06+ Ans</span>
+            <span class="metric-desc">Regard forgé entre le studio et le terrain béninois</span>
+          </div>
+          <div class="metric-cell glass-panel">
+            <span class="metric-num">Cotonou &amp; Bohicon</span>
+            <span class="metric-desc">Présence locale et déplacements sur tout le territoire</span>
+          </div>
+          <div class="metric-cell glass-panel">
+            <span class="metric-num">75 Tirages Exposés</span>
+            <span class="metric-desc">Studio, Galas, Défilés, Soutenances, Sport &amp; ONG</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 3 : VOL SPATIAL SYMÉTRIQUE EN PROFONDEUR (AXE Z) -->
+    <section id="exposition" class="exposition-sec">
+      <div id="fly-runway" class="fly-scroll-runway">
+        <div class="fly-sticky-stage">
+          <canvas id="tunnel-3d-canvas" aria-label="Galerie d'art interactive en 3D"></canvas>
+
+          <div class="tunnel-ui">
+            <!-- Top Sticky Header + Room Filter Rail -->
+            <div class="tunnel-top-bar">
+              <div class="tunnel-headline-row">
+                <div>
+                  <span class="sec-kicker tunnel-kicker">02 · Galerie 3D Axe Z</span>
+                  <h2 class="tunnel-title">Traversée des Souvenirs</h2>
+                </div>
+                <span class="tunnel-gesture-note">Scrollez pour avancer · Cliquez sur un tirage</span>
+              </div>
+
+              <div id="rooms-filter" class="rooms-filter" role="tablist" aria-label="Filtrer les salles du tunnel 3D">
+                <!-- Populated dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Bottom Z-Depth Telemetry & Active Artwork Placard (sans flèches latérales) -->
+            <div class="tunnel-bottom-wrap">
+              <div class="tunnel-hud" id="tunnel-hud">
+                <div class="tunnel-hud-meta">
+                  <div class="tunnel-telemetry-line">
+                    <span class="tunnel-depth" id="tunnel-depth">AXE Z : -00.0m</span>
+                    <span class="tunnel-sep">·</span>
+                    <span class="tunnel-counter" id="tunnel-counter">01 / 24</span>
+                    <span class="tunnel-sep">·</span>
+                    <span class="tunnel-room" id="tunnel-room">STUDIO &amp; PORTRAITS</span>
+                  </div>
+                  <strong class="tunnel-work-title" id="tunnel-work-title">Héritage Royal, Voile &amp; Corail</strong>
+                </div>
+
+                <button type="button" id="tunnel-open-lb" class="tunnel-open-btn">
+                  <span>Contempler en plein écran</span>
+                </button>
+              </div>
+
+              <div class="tunnel-z-track" aria-hidden="true">
+                <div class="tunnel-z-fill" id="tunnel-z-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 4 : LE PHOTOGRAPHE, DERRIÈRE LE VISEUR -->
+    <section id="photographe" class="artiste-sec">
+      <div class="container">
+        <div class="artiste-grid">
+          <div class="artiste-triptych reveal-el">
+            <figure class="triptych-frame triptych-main">
+              <img src="./assets/artist_autoportrait.webp" alt="Portrait studio violet de Baudelle Gbogblenou" width="956" height="1400" loading="lazy" />
+              <figcaption class="plate-caption">
+                <span>AUTOPORTRAIT · STUDIO</span>
+                <span>COTONOU</span>
+              </figcaption>
+            </figure>
+
+            <figure class="triptych-frame triptych-sub-a">
+              <img src="./assets/artist_regard.webp" alt="Baudelle en reportage intérieur avec son reflex Canon" width="720" height="1080" loading="lazy" />
+              <figcaption class="plate-caption">
+                <span>PRÉPARATION</span>
+                <span>REPORTAGE</span>
+              </figcaption>
+            </figure>
+
+            <figure class="triptych-frame triptych-sub-b">
+              <img src="./assets/artist_terrain.webp" alt="Baudelle en action lors d'une séance extérieure" width="720" height="1080" loading="lazy" />
+              <figcaption class="plate-caption">
+                <span>SUR LE TERRAIN</span>
+                <span>BOHICON</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="artiste-bio reveal-el">
+            <span class="sec-kicker">03 · Le Photographe</span>
+            <h2 class="sec-title">Baudelle GBOGBLENOU</h2>
+            <p class="artiste-lead">
+              Basé entre <strong>Cotonou</strong> et <strong>Bohicon</strong> depuis plus de 6 ans, je capture des instants qui ne se répètent pas.
+            </p>
+            <p class="artiste-body">
+              Mon regard s'est forgé au cœur des activités communautaires, des plus belles cérémonies du Bénin et dans l'intimité du studio. De couronnements Miss aux soirées de gala universitaires, des défilés officiels aux soutenances et terrains de football, je privilégie toujours la discrétion et l'observation pour vous livrer bien plus que des images : un souvenir fidèle à ce que vous avez réellement vécu.
+            </p>
+
+            <div class="prestations-block">
+              <h3 class="prestations-heading">Six disciplines · Sur-mesure</h3>
+              <ul class="prestations-list">
+                <li>
+                  <span class="prest-num">01</span>
+                  <div>
+                    <strong>Portraits &amp; Séances Studio</strong>
+                    <span>Mettre en lumière votre personnalité et révéler votre beauté au monde.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prest-num">02</span>
+                  <div>
+                    <strong>Mariages, Soirées &amp; Galas</strong>
+                    <span>Discrétion absolue pour capter les regards, les rires et l'élégance nocturne.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prest-num">03</span>
+                  <div>
+                    <strong>Couronnements Miss &amp; Awards</strong>
+                    <span>Maîtrise des projecteurs de scène et des instants de sacre.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prest-num">04</span>
+                  <div>
+                    <strong>Soutenances &amp; Remises de diplômes</strong>
+                    <span>Immortaliser la fierté académique, des coulisses aux acclamations.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prest-num">05</span>
+                  <div>
+                    <strong>Reportages ONG &amp; Communautaires</strong>
+                    <span>Récits visuels authentiques pour institutions, campagnes et projets sociaux.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="prest-num">06</span>
+                  <div>
+                    <strong>Compétitions Sportives</strong>
+                    <span>Saisir l'impact, la vitesse et la cohésion d'équipe au millième de seconde.</span>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTE 5 : ATELIER DE RÉSERVATION DIRECTE WHATSAPP -->
+    <section id="reserver" class="reserver-sec">
+      <div class="container">
+        <div class="reserver-shell glass-panel reveal-el">
+          <div class="reserver-info">
+            <span class="sec-kicker">04 · Prendre Rendez-vous</span>
+            <h2 class="sec-title">Réserver une séance ou un reportage</h2>
+            <p class="reserver-desc">
+              Mariage, portrait studio, campagne de marque, soutenance ou gala : choisissez votre besoin et échangeons directement sur WhatsApp pour fixer une date à Cotonou, Bohicon ou partout au Bénin.
+            </p>
+
+            <div class="direct-lines">
+              <div class="line-card">
+                <span class="line-label">Ligne Directe 01 (WhatsApp)</span>
+                <a href="https://wa.me/2290166397617" target="_blank" rel="noopener" class="line-val">+229 01 66 39 76 17</a>
+              </div>
+              <div class="line-card">
+                <span class="line-label">Ligne Directe 02</span>
+                <a href="tel:+2290198208505" class="line-val">+229 01 98 20 85 05</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-field">
+              <label for="project-type">Type de séance ou d'événement</label>
+              <select id="project-type" name="projectType">
+                <option value="Séance Portrait Studio">Séance Portrait Studio</option>
+                <option value="Mariage / Soirée / Gala">Mariage, Soirée &amp; Gala</option>
+                <option value="Couronnement Miss / Awards / Défilé">Couronnement Miss, Awards &amp; Défilé</option>
+                <option value="Soutenance / Remise de diplôme">Soutenance &amp; Remise de diplôme</option>
+                <option value="Reportage ONG / Campagne / Communautaire">Reportage ONG, Marque &amp; Communautaire</option>
+                <option value="Couverture Sportive">Couverture Sportive</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="project-city">Ville</label>
+                <select id="project-city" name="projectCity">
+                  <option value="Cotonou & environs">Cotonou &amp; environs</option>
+                  <option value="Bohicon & Abomey">Bohicon &amp; Abomey</option>
+                  <option value="Abomey-Calavi / Porto-Novo">Abomey-Calavi / Porto-Novo</option>
+                  <option value="Autre ville au Bénin">Autre ville au Bénin</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="project-date">Date souhaitée (optionnel)</label>
+                <input type="date" id="project-date" name="projectDate" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="client-name">Votre nom &amp; brève note</label>
+              <input type="text" id="client-name" name="clientName" placeholder="Ex : Aïcha, séance studio anniversaire" autocomplete="name" />
+            </div>
+
+            <button type="submit" class="wa-submit-btn">
+              <span>Réserver ma date sur WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">BAUDELLE PHOTOS · Baudelle GBOGBLENOU</p>
+        <p class="footer-meta">Photographe Professionnel · Cotonou &amp; Bohicon, Bénin · +229 01 66 39 76 17 / 01 98 20 85 05</p>
+      </div>
+      <p class="footer-credit">
+        Direction artistique &amp; développement web 3D par
+        <a href="https://nelkuadjo.vercel.app" target="_blank" rel="noopener">Nelson KUADJO</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- FULL-SCREEN MUSEUM LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Salle de contemplation plein écran" hidden>
+    <div class="lb-topbar">
+      <div class="lb-counter" id="lb-counter">TIRAGE N° 01 / 75</div>
+      <div class="lb-room-meta" id="lb-room-meta">STUDIO &amp; PORTRAITS · COTONOU</div>
+      <button type="button" id="lb-close" class="lb-close-btn" aria-label="Fermer la vue plein écran">
+        <span>Fermer</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <div class="lb-stage" id="lb-stage">
+      <figure class="lb-figure">
+        <img id="lb-img" src="" alt="" />
+      </figure>
+    </div>
+
+    <div class="lb-bottombar">
+      <div class="lb-caption-col">
+        <strong id="lb-title" class="lb-title">Titre du tirage</strong>
+        <span id="lb-dims" class="lb-dims">Formats originaux</span>
+      </div>
+      <div class="lb-actions-row">
+        <button type="button" id="lb-prev" class="lb-text-nav">Précédent</button>
+        <button type="button" id="lb-next" class="lb-text-nav">Suivant</button>
+        <button type="button" id="lb-book-btn" class="lb-book-btn">
+          <span>Réserver une séance similaire</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
